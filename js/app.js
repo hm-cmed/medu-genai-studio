@@ -4,7 +4,6 @@ import { PROVIDERS, callLLM, parseJSONLoose, resolveSettings } from './providers
 import { SAMPLES, CREDITS, REFERENCED_ONLY, CONTAMINATION_TESTS, sanitize, creditLine, CC_BY } from './samples.js';
 import { GUIDE, CREDITS_TEXT as CT } from './content.js';
 import { renderMarkdown } from './markdown.js';
-import { MEDIA, renderMedia } from './media.js';
 import { download, mcqToMarkdown, mcqToGIFT, mcqToCSV, validateMCQ } from './exporters.js';
 
 // ---------- 状態 ----------
@@ -100,7 +99,6 @@ function renderNav(active) {
   nav.append(item('#home', t('nav_home'), '⌂', 'dark'));
   nav.append(h('div', { class: 'sep' }));
   TYPES.forEach(ty => nav.append(item('#t/' + ty.id, typeText(ty).name, ty.no, ty.tone)));
-  nav.append(item('#media', L(MEDIA.title), '+', 'acc'));
   nav.append(h('div', { class: 'sep' }));
   nav.append(item('#samples', t('nav_samples'), '§', 'dark'));
   nav.append(item('#guide', t('nav_guide'), '?', 'dark'));
@@ -130,8 +128,6 @@ function viewHome() {
         h('div', { class: 'row' }, h('span', { class: 'pill ' + toneClass(ty.tone) }, t('content_n', { n: ty.no })), h('span', { class: 'lic' }, t('cq_badge', { cq: ty.cq, c: tt.certainty }))),
         h('h3', {}, tt.name), h('p', {}, tt.desc));
     })),
-    h('div', { class: 'card link', tabindex: 0, role: 'link', onclick: () => { location.hash = '#media'; }, onkeydown: e => { if (e.key === 'Enter') location.hash = '#media'; } },
-      h('span', { class: 'pill tone-acc' }, L(MEDIA.badge)), h('h3', {}, L(MEDIA.title)), h('p', {}, L(MEDIA.desc))),
     h('h2', {}, t('home_steps_h')),
     h('ol', {}, t('steps').map(s => h('li', {}, s))),
     h('p', { class: 'notice' }, t('home_demo_note'))
@@ -471,7 +467,6 @@ function route() {
   const m = hash.match(/^#t\/(\w+)/);
   renderNav(m ? '#t/' + m[1] : hash);
   if (m) viewType(m[1]);
-  else if (hash === '#media') renderMedia({main: $('#main'), lang, h, L, t, copyText, download});
   else if (hash === '#samples') viewSamples();
   else if (hash === '#guide') viewGuide();
   else if (hash === '#credits') viewCredits();
