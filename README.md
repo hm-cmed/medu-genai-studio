@@ -24,6 +24,17 @@ CC BY 4.0 の論文付録に載っているプロンプトのうち次のもの�
 - Liu ほか（JMIR Med Educ 2025）の医療面接の採点プロンプト：逐語の引用を根拠にし、推測を禁止する採点方式
 - Harada（Cureus 2026）のシステム指示の構成と指示混入テスト文：日本語の模擬患者の頑健性の検証
 
+## 追加の制作手段：画像・動画教材（Higgsfield MCP連携）
+
+[画像・動画教材のページ](https://hm-cmed.github.io/medu-genai-studio/#media) を追加しました。既存の6種類のエビデンスに基づく教材生成機能とは別枠で、教育効果や医学的正確性についての新たなCQ・推奨・確実性評価は行っていません。
+
+- **使い分け**：言語モデルは学修目標・承認済み事実票・絵コンテ・生成指示を担当し、接続先のHiggsfieldが画像・動画を生成します。精密な解剖・動作・医療手技は検証可能な模式図やプログラムによるアニメーションを優先し、画像生成AIの出力は教員が全フレームを確認してから使用します。
+- **接続**：ChatGPTは公式Higgsfieldプラグイン、Claude Web/Desktopはカスタムコネクター（`https://mcp.higgsfield.ai/mcp` とOAuth）、Claude Codeは公式CLI（`npm i -g @higgsfield/cli` → `higgsfield auth login`）。Codexなどは対応するStreamable HTTP/OAuthクライアントで同じURLを設定する候補です（個別接続は未試験）。
+- **この静的サイトの機能**：テーマ・対象・形式・事実票・予算からエージェントへの制作依頼文をローカルで作成し、コピー・TXT出力できます。Higgsfieldへの直接接続・画像動画生成・認証情報の保存・課金は行いません。
+- **費用と権利**：MCP等は有料契約のクレジットを消費し、Web版の無料・無制限生成と区別する必要があります。生成前の見積り・承認を推奨します（会話内の予算は技術的上限ではありません）。通常契約で入力・出力がモデル改善に使われ得るため、個人情報や未公開資料は送らず、素材の許諾・公開条件を確認します。第三者の生成物は本リポジトリのCC BY/MITの対象ではありません。
+
+公式資料（2026-12-24確認）：[接続手順](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent)｜[MCPとWeb版の違い](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp)｜[利用規約](https://higgsfield.ai/terms-of-use-agreement)｜[プライバシー](https://higgsfield.ai/privacy-policy)｜[Codex MCP設定](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
 ## 特長
 
 - **4言語対応**：日本語・英語・韓国語・中国語。画面だけでなく、生成されるコンテンツも選んだ言語で作られます
@@ -81,6 +92,7 @@ js/demo*.js         デモモードの固定出力（4言語、すべて架空�
 js/samples.js       公開サンプル集とクレジット（TASL表示）
 js/sample-texts.js  CC BY 4.0 の論文付録を翻訳・改変したサンプル本文
 js/content.js       使い方、ライセンスとクレジットのページ本文
+js/media.js         画像・動画制作（外部MCPの手順とローカル依頼文の作成、4言語）
 js/exporters.js     Markdown／JSON／GIFT／CSV の書き出し
 js/markdown.js      依存なしのMarkdown表示
 ```
@@ -114,6 +126,7 @@ A static, no-build web app (HTML/CSS/JavaScript) that helps health professions e
 5. AI-use rules per assignment + declaration form
 6. AI-free assessment blueprint (oral exams, mini-CEX)
 
+- **Optional image/video workflow:** [Media/MCP](https://hm-cmed.github.io/medu-genai-studio/?lang=en#media) drafts fact-based requests locally for Higgsfield-connected agents. It does not connect to or generate media from the static app. Paid external credits, rights, privacy and faculty review apply; this is not an additional evidence-graded recommendation. See the official links in the Japanese section above.
 - **Languages:** Japanese, English, Korean, Chinese (UI and generated content). Use the buttons at the top right or on the home page, or add `?lang=en|ko|zh` to the URL.
 - **Bring your own key:** Google Gemini (AI Studio key), Anthropic Claude or OpenAI. Keys go directly from the browser to the provider. A **Demo** mode works without any key.
 - **Deploy:** upload the folder to a GitHub repository, then Settings → Pages → Deploy from branch `main` / `(root)`.
